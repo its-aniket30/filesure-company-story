@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143a39">
+  <title>Company Story | Filing intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="js/data-cleaner.js"></script>
+  <script defer src="js/analysis.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#dashboard">Skip to company story</a>
+  <header class="masthead">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Company Story">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Company<span class="brand-accent">Story</span></span>
+      </a>
+      <span class="header-label">Filing intelligence</span>
+      <div class="actions">
+        <input id="file-input" type="file" accept=".json,application/json" class="visually-hidden">
+        <button id="upload" class="button primary" type="button">Upload JSON</button>
+        <button id="paste-toggle" class="button subtle" type="button" aria-expanded="false" aria-controls="paste-panel">Paste JSON</button>
+        <button id="reset" class="button subtle" type="button">Reset sample</button>
+      </div>
+    </div>
+  </header>
+  <main id="top" class="shell main">
+    <section class="input-area" aria-label="Data source">
+      <div class="source-line"><span class="source-dot" aria-hidden="true"></span><span id="source">Loading sample…</span><span class="source-limit">JSON ≤ 512 KiB · processed locally</span></div>
+      <div id="paste-panel" class="paste-panel" hidden>
+        <label for="paste-input">Paste a company JSON object</label>
+        <textarea id="paste-input" spellcheck="false" rows="6" placeholder='{"company":"Company name","filings":[]}'></textarea>
+        <div class="paste-actions"><button class="button primary" id="analyse" type="button">Analyse JSON</button><button class="button outline" id="cancel-paste" type="button">Cancel</button></div>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    </section>
+    <div id="dashboard" tabindex="-1"><section class="empty-panel"><h1>Loading company records…</h1></section></div>
+  </main>
+  <footer class="shell footer"><span>CompanyStory</span><span>Based only on supplied filings. Not a compliance or credit assessment.</span></footer>
+  <noscript><p class="shell">JavaScript is required to analyse the provided JSON locally.</p></noscript>
+</body>
+</html>
